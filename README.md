@@ -8,7 +8,42 @@
   <a href="https://git.alekseimacintosh.com/am"><img src="https://img.shields.io/badge/Forgejo_mirror-141414?style=for-the-badge&logo=forgejo&logoColor=f4de96" alt="Forgejo"></a>
 </p>
 
-делаю ботов, сайты, моды для стима и всякое под ton. держу всё на своём сервере дома. беру заказы, пиши в телегу.
+делаю ботов и сайты<br>
+имеется домашний сервер<br>
+беру заказы на сайты
+
+<a href="https://alekseimacintosh.com/#portfolio"><img src="assets/portfolio.svg" width="240" alt="портфолио"></a>
+
+### работы
+
+<a href="https://lumenx.store"><img src="assets/work/lumenx.jpg" width="100%" alt="LumenX"></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://alexkopytko.com"><img src="assets/work/alexkopytko.gif" width="100%" alt="Александр Копытько"></a><br>
+      <b><a href="https://alexkopytko.com">Александр Копытько</a></b><br>
+      <sub>сайт эксперта по переговорам: запись на консультацию, свой видеоплеер, тексты правит сам через mini app</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://coffeeboom.alekseimacintosh.com"><img src="assets/work/coffeeboom.gif" width="100%" alt="Coffee BOOM"></a><br>
+      <b><a href="https://coffeeboom.alekseimacintosh.com">Coffee BOOM</a></b><br>
+      <sub>кофейня в москве, карта лояльности в apple wallet и google wallet</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://undercast.site"><img src="assets/work/undercast.gif" width="100%" alt="Undercast"></a><br>
+      <b><a href="https://undercast.site">Undercast</a></b><br>
+      <sub>лендинг и личный кабинет vpn: тарифы, оплата, ключи</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://alekseimacintosh.com/irinagorshkova/"><img src="assets/work/irina.gif" width="100%" alt="Ирина Горшкова"></a><br>
+      <b><a href="https://alekseimacintosh.com/irinagorshkova/">Ирина Горшкова</a></b><br>
+      <sub>сайт-визитка основателя «Микбиотех»</sub>
+    </td>
+  </tr>
+</table>
 
 ### проекты
 
