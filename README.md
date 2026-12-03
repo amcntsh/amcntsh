@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://alekseimacintosh.com"><img src="https://img.shields.io/badge/alekseimacintosh.com-0b0f1a?style=for-the-badge&logo=safari&logoColor=7cf3ff" alt="Website"></a>
+  <a href="https://t.me/fragmet"><img src="https://img.shields.io/badge/Telegram-0b0f1a?style=for-the-badge&logo=telegram&logoColor=26A5E4" alt="Telegram"></a>
   <a href="https://git.alekseimacintosh.com/am"><img src="https://img.shields.io/badge/Forgejo_mirror-0b0f1a?style=for-the-badge&logo=forgejo&logoColor=ff7ab6" alt="Forgejo"></a>
 </p>
 
