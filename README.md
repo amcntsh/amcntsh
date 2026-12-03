@@ -8,6 +8,8 @@
   <a href="https://git.alekseimacintosh.com/am"><img src="https://img.shields.io/badge/Forgejo_mirror-141414?style=for-the-badge&logo=forgejo&logoColor=f4de96" alt="Forgejo"></a>
 </p>
 
+<img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" width="190" align="right" alt="кот печатает на ноуте">
+
 делаю ботов и сайты<br>
 имеется домашний сервер<br>
 беру заказы на сайты
