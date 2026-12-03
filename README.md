@@ -14,44 +14,6 @@
 
 <a href="https://alekseimacintosh.com/#portfolio"><img src="assets/portfolio.svg" width="240" alt="портфолио"></a>
 
-### проекты
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="https://raw.githubusercontent.com/amcntsh/SDM/main/logo.png" width="48" align="right" alt="">
-      <h3><a href="https://github.com/amcntsh/SDM">Steam Drun Mod</a></h3>
-      <p>Набор утилит для Steam. Превращает всех <i>друзей</i> в <i>друней</i> везде: список, чат, оверлей, магазин, профили. Плюс свои часы в играх, которые видишь только ты.</p>
-      <p>
-        <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="C#">
-        <img src="https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows">
-        <img src="https://img.shields.io/badge/Chrome_DevTools_Protocol-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="CDP">
-      </p>
-      <a href="https://github.com/amcntsh/SDM/releases">скачать sdm.exe</a>
-    </td>
-    <td width="50%" valign="top">
-      <img src="https://raw.githubusercontent.com/amcntsh/steves-wallet/main/docs/icon.png" width="48" align="right" alt="">
-      <h3><a href="https://github.com/amcntsh/steves-wallet">Steve's Wallet</a></h3>
-      <p>TON-кошелёк для современных iPhone, который выглядит так, будто вышел вместе с iOS 6. Jettons, NFT, свапы через STON.fi, TON Connect, Face ID.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Objective--C-438EFF?style=flat-square&logo=apple&logoColor=white" alt="Objective-C">
-        <img src="https://img.shields.io/badge/TON-0098EA?style=flat-square&logo=ton&logoColor=white" alt="TON">
-        <img src="https://img.shields.io/badge/100%25-vibecoded-ff69b4?style=flat-square" alt="vibecoded">
-      </p>
-      <a href="https://github.com/amcntsh/steves-wallet">репозиторий</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/amcntsh/SDM/main/screen.png" width="100%" alt="SDM"></td>
-    <td align="center">
-      <img src="https://raw.githubusercontent.com/amcntsh/steves-wallet/main/docs/wallet.png" width="45%" alt="Wallet">
-      <img src="https://raw.githubusercontent.com/amcntsh/steves-wallet/main/docs/swap.png" width="45%" alt="Swap">
-    </td>
-  </tr>
-</table>
-
-ещё: [alekseimacintosh.com](https://alekseimacintosh.com), [noir.rip](https://noir.rip), [LumenX](https://t.me/LumenXApp), сайты под заказ
-
 ### стек
 
 <p>
