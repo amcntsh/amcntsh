@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Aleksei Macintosh">
+  <img src="assets/banner.svg?v=2" width="100%" alt="Aleksei Macintosh">
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@ I build bots and websites<br>
 running my own home server<br>
 open for website commissions
 
-<a href="https://alekseimacintosh.com/#portfolio"><img src="assets/portfolio.svg" width="240" alt="portfolio"></a>
+<a href="https://alekseimacintosh.com/#portfolio"><img src="assets/portfolio.svg?v=2" width="240" alt="портфолио"></a>
 
 ### stack
 
