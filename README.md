@@ -14,6 +14,8 @@ I build bots and websites<br>
 running my own home server<br>
 open for website commissions
 
+<br clear="right">
+
 <a href="https://alekseimacintosh.com/#portfolio"><img src="assets/portfolio.svg?v=3" width="240" alt="portfolio"></a>
 
 ### stack
