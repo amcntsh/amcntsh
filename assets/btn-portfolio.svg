@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges" text-rendering="optimizeLegibility"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#333333"/></linearGradient></defs><rect width="88" height="31" fill="url(#g)"/><rect x=".5" y=".5" width="87" height="30" fill="none" stroke="#000"/><rect x="3" y="3" width="27" height="25" fill="#ffcc00"/><rect x="3.5" y="3.5" width="26" height="24" fill="none" stroke="#000"/><text x="16.5" y="19.5" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="8.5" font-weight="700" fill="#000">&#9733;</text><text x="59" y="14" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="8" font-weight="700" fill="#ffcc00">PORTFOLIO</text><text x="59" y="25" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="7.5" fill="#ffcc00">my works</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges" text-rendering="optimizeLegibility"><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000000"/>
+<stop offset="1" stop-color="#333333"/>
+</linearGradient></defs>
+<rect width="88" height="31" fill="url(#g)"/>
+<rect x=".5" y=".5" width="87" height="30" fill="none" stroke="#000"/>
+<rect x="3" y="3" width="27" height="25" fill="#ffcc00"/>
+<rect x="3.5" y="3.5" width="26" height="24" fill="none" stroke="#000"/>
+<text x="16.5" y="19.5" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="8.5" font-weight="700" fill="#000">&#9733;</text>
+<text x="59" y="14" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="8" font-weight="700" fill="#ffcc00">PORTFOLIO</text>
+<text x="59" y="25" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="7.5" fill="#ffcc00">my stuff</text>
+</svg>

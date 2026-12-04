@@ -1,1 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="410" viewBox="0 0 560 410" shape-rendering="crispEdges" text-rendering="optimizeLegibility"><rect width="560" height="410" fill="#c0c0c0"/><path d="M0.5 409.5V0.5H559.5" stroke="#fff" fill="none"/><path d="M0.5 409.5H559.5V0.5" stroke="#000" fill="none"/><path d="M1.5 408.5V1.5H558.5" stroke="#dfdfdf" fill="none"/><path d="M1.5 408.5H558.5V1.5" stroke="#808080" fill="none"/><defs><linearGradient id="t"><stop offset="0" stop-color="#000080"/><stop offset="1" stop-color="#1084d0"/></linearGradient></defs><rect x="3" y="3" width="554" height="18" fill="url(#t)"/><text x="8" y="16" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" font-weight="700" fill="#fff">Aleksei Macintosh - Home Page</text><rect x="501" y="5" width="16" height="14" fill="#c0c0c0"/><path d="M501.5 18.5V5.5H516.5" stroke="#fff" fill="none"/><path d="M501.5 18.5H516.5V5.5" stroke="#000" fill="none"/><path d="M502.5 17.5V6.5H515.5" stroke="#dfdfdf" fill="none"/><path d="M502.5 17.5H515.5V6.5" stroke="#808080" fill="none"/><rect x="505" y="14" width="6" height="2" fill="#000"/><rect x="517" y="5" width="16" height="14" fill="#c0c0c0"/><path d="M517.5 18.5V5.5H532.5" stroke="#fff" fill="none"/><path d="M517.5 18.5H532.5V5.5" stroke="#000" fill="none"/><path d="M518.5 17.5V6.5H531.5" stroke="#dfdfdf" fill="none"/><path d="M518.5 17.5H531.5V6.5" stroke="#808080" fill="none"/><rect x="520.5" y="8.5" width="8" height="7" fill="none" stroke="#000"/><rect x="520" y="8" width="9" height="2" fill="#000"/><rect x="539" y="5" width="16" height="14" fill="#c0c0c0"/><path d="M539.5 18.5V5.5H554.5" stroke="#fff" fill="none"/><path d="M539.5 18.5H554.5V5.5" stroke="#000" fill="none"/><path d="M540.5 17.5V6.5H553.5" stroke="#dfdfdf" fill="none"/><path d="M540.5 17.5H553.5V6.5" stroke="#808080" fill="none"/><path d="M543 8l7 7M550 8l-7 7" stroke="#000" stroke-width="1.6"/><text x="8" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">F</tspan>ile</text><text x="38" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">E</tspan>dit</text><text x="68" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">V</tspan>iew</text><text x="102" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">F</tspan>avorites</text><text x="166" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">H</tspan>elp</text><path d="M3 43.5H557" stroke="#808080"/><path d="M3 44.5H557" stroke="#fff"/><text x="8" y="61" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">Address</text><rect x="58" y="48" width="440" height="20" fill="#fff"/><path d="M58.5 67.5V48.5H497.5" stroke="#808080" fill="none"/><path d="M58.5 67.5H497.5V48.5" stroke="#fff" fill="none"/><path d="M59.5 66.5V49.5H496.5" stroke="#000" fill="none"/><path d="M59.5 66.5H496.5V49.5" stroke="#dfdfdf" fill="none"/><text x="64" y="62" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">http://www.alekseimacintosh.com/~amcntsh/</text><rect x="504" y="48" width="50" height="20" fill="#c0c0c0"/><path d="M504.5 67.5V48.5H553.5" stroke="#fff" fill="none"/><path d="M504.5 67.5H553.5V48.5" stroke="#000" fill="none"/><path d="M505.5 66.5V49.5H552.5" stroke="#dfdfdf" fill="none"/><path d="M505.5 66.5H552.5V49.5" stroke="#808080" fill="none"/><text x="529" y="62" text-anchor="middle" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">Go</text><rect x="4" y="74" width="552" height="310" fill="#fff"/><path d="M4.5 383.5V74.5H555.5" stroke="#808080" fill="none"/><path d="M4.5 383.5H555.5V74.5" stroke="#fff" fill="none"/><path d="M5.5 382.5V75.5H554.5" stroke="#000" fill="none"/><path d="M5.5 382.5H554.5V75.5" stroke="#dfdfdf" fill="none"/><text x="24" y="116" font-family="'Times New Roman', Times, serif" font-size="32" font-weight="700" fill="#000">Aleksei Macintosh</text><text x="25" y="138" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" font-style="italic" fill="#444">freelance developer &#183; ceo &amp; lead dev at <tspan fill="#0000ee" text-decoration="underline">LumenX</tspan></text><path d="M24 152.5H536" stroke="#808080"/><path d="M24 153.5H536" stroke="#dfdfdf"/><text x="24" y="178" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">I build bots and websites,</text><text x="24" y="198" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">run my own home server</text><text x="24" y="218" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">and take website commissions.</text><text x="24" y="252" font-family="'Times New Roman', Times, serif" font-size="18" font-weight="700" fill="#000">Stack</text><text x="30" y="274" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">&#8226; <tspan font-weight="700">languages:</tspan> C#, Python, TypeScript, Kotlin, Objective-C</text><text x="30" y="293" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">&#8226; <tspan font-weight="700">web:</tspan> React, Next.js, Vite, Tailwind CSS, Three.js</text><text x="30" y="312" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">&#8226; <tspan font-weight="700">backend:</tspan> FastAPI, aiogram, TON, PostgreSQL</text><text x="30" y="331" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">&#8226; <tspan font-weight="700">ops:</tspan> Docker, Linux, a server at home</text><path d="M24 354.5H536" stroke="#808080"/><path d="M24 355.5H536" stroke="#dfdfdf"/><text x="280.0" y="376" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="10" fill="#666">amcntsh, since 2019 &#183; best viewed in 800&#215;600</text><rect x="4" y="388" width="438" height="18" fill="#c0c0c0"/><path d="M4.5 405.5V388.5H441.5" stroke="#808080" fill="none"/><path d="M4.5 405.5H441.5V388.5" stroke="#fff" fill="none"/><path d="M5.5 404.5V389.5H440.5" stroke="#000" fill="none"/><path d="M5.5 404.5H440.5V389.5" stroke="#dfdfdf" fill="none"/><text x="12" y="401" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="11" fill="#000">Done</text><path d="M444.5 405.5V388.5H554.5" stroke="#808080" fill="none"/><path d="M444.5 405.5H554.5V388.5" stroke="#fff" fill="none"/><path d="M445.5 404.5V389.5H553.5" stroke="#000" fill="none"/><path d="M445.5 404.5H553.5V389.5" stroke="#dfdfdf" fill="none"/><circle cx="458" cy="397.5" r="5" fill="#1084d0" stroke="#000080"/><path d="M453 397.5H463M458 392.5V402.5" stroke="#bfe0ff" stroke-width=".8"/><text x="468" y="401" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="11" fill="#000">Internet</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="410" viewBox="0 0 560 410" shape-rendering="crispEdges" text-rendering="optimizeLegibility"><rect width="560" height="410" fill="#c0c0c0"/>
+<path d="M0.5 409.5V0.5H559.5" stroke="#fff" fill="none"/>
+<path d="M0.5 409.5H559.5V0.5" stroke="#000" fill="none"/>
+<path d="M1.5 408.5V1.5H558.5" stroke="#dfdfdf" fill="none"/>
+<path d="M1.5 408.5H558.5V1.5" stroke="#808080" fill="none"/>
+<defs><linearGradient id="t"><stop offset="0" stop-color="#000080"/>
+<stop offset="1" stop-color="#1084d0"/>
+</linearGradient></defs>
+<rect x="3" y="3" width="554" height="18" fill="url(#t)"/>
+<text x="8" y="16" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" font-weight="700" fill="#fff">Aleksei Macintosh - Home Page</text>
+<rect x="501" y="5" width="16" height="14" fill="#c0c0c0"/>
+<path d="M501.5 18.5V5.5H516.5" stroke="#fff" fill="none"/>
+<path d="M501.5 18.5H516.5V5.5" stroke="#000" fill="none"/>
+<path d="M502.5 17.5V6.5H515.5" stroke="#dfdfdf" fill="none"/>
+<path d="M502.5 17.5H515.5V6.5" stroke="#808080" fill="none"/>
+<rect x="505" y="14" width="6" height="2" fill="#000"/>
+<rect x="517" y="5" width="16" height="14" fill="#c0c0c0"/>
+<path d="M517.5 18.5V5.5H532.5" stroke="#fff" fill="none"/>
+<path d="M517.5 18.5H532.5V5.5" stroke="#000" fill="none"/>
+<path d="M518.5 17.5V6.5H531.5" stroke="#dfdfdf" fill="none"/>
+<path d="M518.5 17.5H531.5V6.5" stroke="#808080" fill="none"/>
+<rect x="520.5" y="8.5" width="8" height="7" fill="none" stroke="#000"/>
+<rect x="520" y="8" width="9" height="2" fill="#000"/>
+<rect x="539" y="5" width="16" height="14" fill="#c0c0c0"/>
+<path d="M539.5 18.5V5.5H554.5" stroke="#fff" fill="none"/>
+<path d="M539.5 18.5H554.5V5.5" stroke="#000" fill="none"/>
+<path d="M540.5 17.5V6.5H553.5" stroke="#dfdfdf" fill="none"/>
+<path d="M540.5 17.5H553.5V6.5" stroke="#808080" fill="none"/>
+<path d="M543 8l7 7M550 8l-7 7" stroke="#000" stroke-width="1.6"/>
+<text x="8" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">F</tspan>ile</text>
+<text x="38" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">E</tspan>dit</text>
+<text x="68" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">V</tspan>iew</text>
+<text x="102" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">F</tspan>avorites</text>
+<text x="166" y="37" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000"><tspan text-decoration="underline">H</tspan>elp</text>
+<path d="M3 43.5H557" stroke="#808080"/>
+<path d="M3 44.5H557" stroke="#fff"/>
+<text x="8" y="61" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">Address</text>
+<rect x="58" y="48" width="440" height="20" fill="#fff"/>
+<path d="M58.5 67.5V48.5H497.5" stroke="#808080" fill="none"/>
+<path d="M58.5 67.5H497.5V48.5" stroke="#fff" fill="none"/>
+<path d="M59.5 66.5V49.5H496.5" stroke="#000" fill="none"/>
+<path d="M59.5 66.5H496.5V49.5" stroke="#dfdfdf" fill="none"/>
+<text x="64" y="62" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">http://www.alekseimacintosh.com/~amcntsh/</text>
+<rect x="504" y="48" width="50" height="20" fill="#c0c0c0"/>
+<path d="M504.5 67.5V48.5H553.5" stroke="#fff" fill="none"/>
+<path d="M504.5 67.5H553.5V48.5" stroke="#000" fill="none"/>
+<path d="M505.5 66.5V49.5H552.5" stroke="#dfdfdf" fill="none"/>
+<path d="M505.5 66.5H552.5V49.5" stroke="#808080" fill="none"/>
+<text x="529" y="62" text-anchor="middle" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="12" fill="#000">Go</text>
+<rect x="4" y="74" width="552" height="310" fill="#fff"/>
+<path d="M4.5 383.5V74.5H555.5" stroke="#808080" fill="none"/>
+<path d="M4.5 383.5H555.5V74.5" stroke="#fff" fill="none"/>
+<path d="M5.5 382.5V75.5H554.5" stroke="#000" fill="none"/>
+<path d="M5.5 382.5H554.5V75.5" stroke="#dfdfdf" fill="none"/>
+<text x="24" y="116" font-family="'Times New Roman', Times, serif" font-size="32" font-weight="700" fill="#000">Aleksei Macintosh</text>
+<text x="25" y="138" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" font-style="italic" fill="#444">ceo &amp; lead dev @ <tspan fill="#0000ee" text-decoration="underline">LumenX</tspan></text>
+<path d="M24 152.5H536" stroke="#808080"/>
+<path d="M24 153.5H536" stroke="#dfdfdf"/>
+<text x="24" y="178" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">i make bots and websites</text>
+<text x="24" y="198" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">got my own home server</text>
+<text x="24" y="218" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="13" fill="#000">taking orders for websites</text>
+<text x="24" y="252" font-family="'Times New Roman', Times, serif" font-size="18" font-weight="700" fill="#000">stack</text>
+<text x="24" y="274" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">C#, Python, TypeScript, Kotlin, Objective-C</text>
+<text x="24" y="293" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">React, Next.js, Vite, Tailwind, Three.js</text>
+<text x="24" y="312" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">FastAPI, aiogram, TON, PostgreSQL</text>
+<text x="24" y="331" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="12" fill="#000">Docker, Linux</text>
+<path d="M24 354.5H536" stroke="#808080"/>
+<path d="M24 355.5H536" stroke="#dfdfdf"/>
+<text x="280" y="376" text-anchor="middle" font-family="Verdana, Geneva, Tahoma, sans-serif" font-size="10" fill="#666">amcntsh since 2019 | best viewed in 800x600</text>
+<rect x="4" y="388" width="438" height="18" fill="#c0c0c0"/>
+<path d="M4.5 405.5V388.5H441.5" stroke="#808080" fill="none"/>
+<path d="M4.5 405.5H441.5V388.5" stroke="#fff" fill="none"/>
+<path d="M5.5 404.5V389.5H440.5" stroke="#000" fill="none"/>
+<path d="M5.5 404.5H440.5V389.5" stroke="#dfdfdf" fill="none"/>
+<text x="12" y="401" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="11" fill="#000">Done</text>
+<path d="M444.5 405.5V388.5H554.5" stroke="#808080" fill="none"/>
+<path d="M444.5 405.5H554.5V388.5" stroke="#fff" fill="none"/>
+<path d="M445.5 404.5V389.5H553.5" stroke="#000" fill="none"/>
+<path d="M445.5 404.5H553.5V389.5" stroke="#dfdfdf" fill="none"/>
+<circle cx="458" cy="397.5" r="5" fill="#1084d0" stroke="#000080"/>
+<path d="M453 397.5H463M458 392.5V402.5" stroke="#bfe0ff" stroke-width=".8"/>
+<text x="468" y="401" font-family="Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif" font-size="11" fill="#000">Internet</text>
+</svg>
