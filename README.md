@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/home.svg?v=2" width="560" alt="Aleksei Macintosh">
+  <img src="assets/window.svg" width="560" alt="Aleksei Macintosh">
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://alekseimacintosh.com"><img src="assets/btn-site.svg" width="88" height="31" alt="alekseimacintosh.com"></a>
-  <a href="https://alekseimacintosh.com/#portfolio"><img src="assets/btn-portfolio.svg" width="88" height="31" alt="portfolio"></a>
+  <a href="https://alekseimacintosh.com/#portfolio"><img src="assets/btn-works.svg" width="88" height="31" alt="portfolio"></a>
   <a href="https://t.me/fragmet"><img src="assets/btn-telegram.svg" width="88" height="31" alt="Telegram"></a>
   <a href="https://git.alekseimacintosh.com/am"><img src="assets/btn-forgejo.svg" width="88" height="31" alt="Forgejo mirror"></a>
 </p>
