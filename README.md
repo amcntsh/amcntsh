@@ -30,3 +30,9 @@
   <img src="https://img.shields.io/badge/Docker-141414?style=flat-square&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Linux-141414?style=flat-square&logo=linux&logoColor=white" alt="Linux">
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amcntsh/amcntsh/output/snake.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/amcntsh/amcntsh/output/snake-light.svg">
+  <img alt="змейка ест мою активность" src="https://raw.githubusercontent.com/amcntsh/amcntsh/output/snake.svg">
+</picture>
