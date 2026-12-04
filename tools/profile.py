@@ -1,4 +1,5 @@
-"""рисует assets/telegram.svg: окно телеги с перепиской, которая проигрывается по кругу.
+"""рисует assets/chat.svg: окно телеги с перепиской, которая проигрывается по кругу.
+при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
 запуск: python tools/profile.py (нужен pillow, ширину текста меряем шрифтом segoe ui или arial)"""
 from __future__ import annotations
 
@@ -217,7 +218,7 @@ def telegram() -> str:
 
 
 def main() -> None:
-    (ASSETS / "telegram.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "chat.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":

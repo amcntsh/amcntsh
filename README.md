@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/telegram.svg" width="520" alt="telegram chat with Aleksei Macintosh: yes, he makes sites and telegram bots, text him at t.me/fragmet">
+  <img src="assets/chat.svg" width="520" alt="telegram chat with Aleksei Macintosh: yes, he makes sites and telegram bots, text him at t.me/fragmet">
 </p>
 
 <p align="center">
