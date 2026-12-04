@@ -1,4 +1,4 @@
-"""рисует assets/chat.svg: окно телеги с перепиской, которая проигрывается по кругу.
+"""рисует assets/telegram-desktop.svg: окно телеги с перепиской, которая проигрывается по кругу.
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
 запуск: python tools/profile.py (нужен pillow, ширину текста меряем шрифтом segoe ui или arial)"""
 from __future__ import annotations
@@ -14,7 +14,8 @@ from PIL import ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-W, H = 520, 580
+CW, INFO = 520, 310  # чат и правая панель «информация», вместе ровно ширина ридми на гитхабе
+W, H = CW + INFO, 580
 TOP, HEAD, INPUT = 32, 56, 56
 FONT = "-apple-system, 'Segoe UI', Roboto, 'Open Sans', Arial, sans-serif"
 SIZE = 15
@@ -89,7 +90,7 @@ def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | 
     meta = width(clock, 12) + (20 if out else 0)
     w = width(s) + meta + 30
     h = 34
-    x = W - 12 - w if out else 12
+    x = CW - 12 - w if out else 12
     fill = OUT if out else IN
     parts = [f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="15" fill="{fill}"/>']
     if tail:
@@ -126,8 +127,8 @@ def telegram() -> str:
 
     # шапка чата
     y0 = TOP
-    out.append(f'<rect y="{y0}" width="{W}" height="{HEAD}" fill="{BAR}"/>'
-               f'<line x1="0" y1="{y0 + HEAD}" x2="{W}" y2="{y0 + HEAD}" stroke="{LINE}"/>')
+    out.append(f'<rect y="{y0}" width="{CW}" height="{HEAD}" fill="{BAR}"/>'
+               f'<line x1="0" y1="{y0 + HEAD}" x2="{CW}" y2="{y0 + HEAD}" stroke="{LINE}"/>')
     out.append(f'<circle cx="36" cy="{y0 + 28}" r="20" fill="#e8e8e8"/>'
                f'<clipPath id="av"><circle cx="36" cy="{y0 + 28}" r="20"/></clipPath>'
                f'<image href="{av}" x="16" y="{y0 + 8}" width="40" height="40" clip-path="url(#av)" '
@@ -136,13 +137,13 @@ def telegram() -> str:
     out.append(text(68, y0 + 44, "online", 13, BLUE, extra='class="online"'))
     out.append(text(68, y0 + 44, "typing...", 13, BLUE, extra='class="typing"'))
     # лупа, трубка, три точки
-    ix = W - 112
+    ix = CW - 112
     out.append(f'<circle cx="{ix}" cy="{y0 + 26}" r="7" fill="none" stroke="{MUTED}" stroke-width="2"/>'
                f'<path d="M{ix + 5} {y0 + 31}l6 6" stroke="{MUTED}" stroke-width="2" stroke-linecap="round"/>')
-    out.append(f'<path d="M{W - 74} {y0 + 19}c0 9 6 15 15 15l2-4-4-3-2 2c-3-1-5-3-6-6l2-2-3-4z" '
+    out.append(f'<path d="M{CW - 74} {y0 + 19}c0 9 6 15 15 15l2-4-4-3-2 2c-3-1-5-3-6-6l2-2-3-4z" '
                f'fill="none" stroke="{MUTED}" stroke-width="2" stroke-linejoin="round"/>')
     for i in range(3):
-        out.append(f'<circle cx="{W - 26}" cy="{y0 + 19 + i * 7}" r="2" fill="{MUTED}"/>')
+        out.append(f'<circle cx="{CW - 26}" cy="{y0 + 19 + i * 7}" r="2" fill="{MUTED}"/>')
 
     # «печатает» в шапке перед каждым его сообщением
     typing = [(t - 1.0, t) for who, t, _ in CHAT if who != "out"]
@@ -190,26 +191,28 @@ def telegram() -> str:
     scroll += [f"{pct(FADE + 0.4)}{{transform:translateY({-last}px)}}",
                f"{pct(FADE + 0.5)},100%{{transform:translateY({-first}px)}}"]
     css.append(f"@keyframes scroll{{{''.join(scroll)}}}.scroll{{animation:scroll {T}s infinite both}}")
-    out.append(f'<clipPath id="feed"><rect y="{feed_top}" width="{W}" height="{feed_bottom - feed_top}"/></clipPath>'
+    out.append(f'<clipPath id="feed"><rect y="{feed_top}" width="{CW}" height="{feed_bottom - feed_top}"/></clipPath>'
                f'<g clip-path="url(#feed)"><g class="scroll">{"".join(bubbles)}</g></g>')
 
     # поле ввода: скрепка, текст, смайлик, микрофон
     iy = H - INPUT
-    out.append(f'<rect y="{iy}" width="{W}" height="{INPUT}" fill="{BAR}"/>')
+    out.append(f'<rect y="{iy}" width="{CW}" height="{INPUT}" fill="{BAR}"/>')
     out.append(f'<path d="M30 {iy + 30}l9-9a4 4 0 0 1 6 6l-11 11a7 7 0 0 1-10-10l10-10" fill="none" stroke="{MUTED}" '
                f'stroke-width="2" stroke-linecap="round"/>')
     out.append(text(62, iy + 33, "Write a message...", 15, MUTED))
     out.append(f'<rect x="61" y="{iy + 18}" width="1.5" height="20" fill="{BLUE}" class="caret"/>')
     css.append("@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}.caret{animation:caret 1.1s infinite}")
-    ex = W - 76
+    ex = CW - 76
     out.append(f'<circle cx="{ex}" cy="{iy + 28}" r="10" fill="none" stroke="{MUTED}" stroke-width="2"/>'
                f'<circle cx="{ex - 4}" cy="{iy + 25}" r="1.5" fill="{MUTED}"/><circle cx="{ex + 4}" cy="{iy + 25}" r="1.5" '
                f'fill="{MUTED}"/><path d="M{ex - 5} {iy + 31}q5 5 10 0" fill="none" stroke="{MUTED}" stroke-width="2" '
                f'stroke-linecap="round"/>')
-    mx = W - 32
+    mx = CW - 32
     out.append(f'<rect x="{mx - 5}" y="{iy + 15}" width="10" height="17" rx="5" fill="none" stroke="{MUTED}" stroke-width="2"/>'
                f'<path d="M{mx - 9} {iy + 26}a9 9 0 0 0 18 0M{mx} {iy + 35}v5" fill="none" stroke="{MUTED}" stroke-width="2" '
                f'stroke-linecap="round"/>')
+
+    out.append(info_panel(av))
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
             f'font-family="{FONT}"><style>{"".join(css)}</style>'
@@ -217,8 +220,47 @@ def telegram() -> str:
             f'<g clip-path="url(#win)">{"".join(out)}</g></svg>')
 
 
+def info_panel(av: str) -> str:
+    """правая колонка как в telegram desktop: аватарка, имя, о себе, юзернейм, уведомления"""
+    x0, cx = CW, CW + INFO / 2
+    icon = f'fill="none" stroke="{MUTED}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    out = [f'<rect x="{x0}" y="{TOP}" width="{INFO}" height="{H - TOP}" fill="{BAR}"/>',
+           f'<line x1="{x0}" y1="{TOP}" x2="{x0}" y2="{H}" stroke="{LINE}"/>',
+           text(x0 + 20, TOP + 34, "User Info", 15, TEXT, 600),
+           f'<path d="M{W - 34} {TOP + 22}l10 10M{W - 24} {TOP + 22}l-10 10" {icon}/>']
+    ay = TOP + HEAD + 62
+    out.append(f'<circle cx="{cx}" cy="{ay}" r="48" fill="#e8e8e8"/>'
+               f'<clipPath id="av2"><circle cx="{cx}" cy="{ay}" r="48"/></clipPath>'
+               f'<image href="{av}" x="{cx - 48}" y="{ay - 48}" width="96" height="96" clip-path="url(#av2)" '
+               f'style="image-rendering:pixelated"/>')
+    out.append(text(cx, ay + 80, "Aleksei Macintosh", 17, TEXT, 600, "middle"))
+    out.append(text(cx, ay + 101, "online", 13, BLUE, anchor="middle", extra='class="online"'))
+    out.append(text(cx, ay + 101, "typing...", 13, BLUE, anchor="middle", extra='class="typing"'))
+
+    y = ay + 128
+    out.append(f'<rect x="{x0}" y="{y}" width="{INFO}" height="8" fill="{LINE}"/>')
+    # о себе
+    y += 30
+    out.append(f'<circle cx="{x0 + 32}" cy="{y + 2}" r="9" {icon}/><path d="M{x0 + 32} {y + 1}v6M{x0 + 32} {y - 3}v.5" {icon}/>')
+    out.append(text(x0 + 64, y + 7, "bots and sites, taking orders", 15))
+    out.append(f'<text x="{x0 + 64}" y="{y + 28}" font-size="15" fill="{LINK}">alekseimacintosh.com</text>')
+    out.append(text(x0 + 64, y + 47, "Bio", 13, MUTED))
+    # юзернейм
+    y += 76
+    out.append(text(x0 + 32, y + 8, "@", 19, MUTED, 600, "middle"))
+    out.append(f'<text x="{x0 + 64}" y="{y + 7}" font-size="15" fill="{LINK}">fragmet</text>')
+    out.append(text(x0 + 64, y + 26, "Username", 13, MUTED))
+    # уведомления с включённым переключателем
+    y += 56
+    out.append(f'<path d="M{x0 + 25} {y + 6}c0-9 3-13 7-13s7 4 7 13l2 3h-18zM{x0 + 29} {y + 12}a3 3 0 0 0 6 0" {icon}/>')
+    out.append(text(x0 + 64, y + 8, "Notifications", 15))
+    out.append(f'<rect x="{W - 58}" y="{y - 4}" width="34" height="16" rx="8" fill="{BLUE}"/>'
+               f'<circle cx="{W - 32}" cy="{y + 4}" r="6" fill="#ffffff"/>')
+    return "".join(out)
+
+
 def main() -> None:
-    (ASSETS / "chat.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "telegram-desktop.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":
