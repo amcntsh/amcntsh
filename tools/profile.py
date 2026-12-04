@@ -13,7 +13,7 @@ from PIL import ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-W, H = 520, 640
+W, H = 520, 580
 TOP, HEAD, INPUT = 32, 56, 56
 FONT = "-apple-system, 'Segoe UI', Roboto, 'Open Sans', Arial, sans-serif"
 SIZE = 15
@@ -155,7 +155,7 @@ def telegram() -> str:
     css.append(f"@keyframes typing{{{frames(1)}}}.typing{{animation:typing {T}s infinite step-end}}")
     css.append(f"@keyframes online{{{frames(0)}}}.online{{animation:online {T}s infinite step-end}}")
 
-    # переписка. когда не влезает, лента едет вверх
+    # переписка прижата к полю ввода, как в телеге: новое сообщение снизу, старые уезжают вверх
     feed_top, feed_bottom = y0 + HEAD, H - INPUT
     bubbles, shifts = [], []
     y = feed_top + 14
@@ -179,14 +179,15 @@ def telegram() -> str:
             y += h + 4
         if t > 9:
             minute = 42
-        shifts.append((t, max(0, y + 10 - feed_bottom)))
+        shifts.append((t, y + 10 - feed_bottom))
 
-    scroll, last = ["0%{transform:none}"], 0
-    for t, shift in shifts:
-        if shift != last:
-            scroll += [f"{pct(t)}{{transform:translateY({-last}px)}}", f"{pct(t + 0.25)}{{transform:translateY({-shift}px)}}"]
-            last = shift
-    scroll += [f"{pct(FADE + 0.4)}{{transform:translateY({-last}px)}}", f"{pct(FADE + 0.5)},100%{{transform:none}}"]
+    first = shifts[0][1]
+    scroll, last = [f"0%{{transform:translateY({-first}px)}}"], first
+    for t, shift in shifts[1:]:
+        scroll += [f"{pct(t)}{{transform:translateY({-last}px)}}", f"{pct(t + 0.25)}{{transform:translateY({-shift}px)}}"]
+        last = shift
+    scroll += [f"{pct(FADE + 0.4)}{{transform:translateY({-last}px)}}",
+               f"{pct(FADE + 0.5)},100%{{transform:translateY({-first}px)}}"]
     css.append(f"@keyframes scroll{{{''.join(scroll)}}}.scroll{{animation:scroll {T}s infinite both}}")
     out.append(f'<clipPath id="feed"><rect y="{feed_top}" width="{W}" height="{feed_bottom - feed_top}"/></clipPath>'
                f'<g clip-path="url(#feed)"><g class="scroll">{"".join(bubbles)}</g></g>')
