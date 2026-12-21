@@ -1,4 +1,4 @@
-"""рисует assets/chat.svg: окно телеги с перепиской, которая проигрывается по кругу,
+"""рисует assets/profile.svg: окно телеги с перепиской, которая проигрывается по кругу,
 справа профиль как в unigram: ава, подарки вокруг неё, био, юзернейм, закреплённые подарки.
 картинки профиля лежат в assets/tg (вырезаны со скринов телеги).
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
@@ -134,7 +134,7 @@ def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | 
 
 
 def telegram() -> str:
-    av, status = uri(TG / "avatar.jpg"), uri(TG / "status.png")
+    av, status = uri(TG / "avatar.jpg"), uri(TG / "cut-flower.png")
     cat = uri(ASSETS / "cat.gif")
     css, out = [], []
 
@@ -154,7 +154,7 @@ def telegram() -> str:
     out.append(f'<clipPath id="av"><circle cx="36" cy="{y0 + 28}" r="20"/></clipPath>'
                f'<image href="{av}" x="16" y="{y0 + 8}" width="40" height="40" clip-path="url(#av)"/>')
     out.append(text(68, y0 + 25, NAME, 15, TEXT, 600))
-    out.append(f'<image href="{status}" x="{68 + width(NAME) / 1.12 + 5:.1f}" y="{y0 + 10}" width="18" height="18"/>')
+    out.append(f'<image href="{status}" x="{68 + width(NAME) / 1.12 + 5:.1f}" y="{y0 + 11}" width="18" height="18"/>')
     out.append(text(68, y0 + 44, "online", 13, BLUE, extra='class="online"'))
     out.append(text(68, y0 + 44, "typing...", 13, BLUE, extra='class="typing"'))
     # лупа, трубка, три точки
@@ -243,10 +243,17 @@ def telegram() -> str:
 
 # профиль в unigram: серая шапка, тёмные карточки
 P_BG, P_CARD, P_TAB, P_TEXT, P_MUTED = "#1f2627", "#2c3335", "#3b4447", "#e9edf0", "#8a9599"
-# подарки, летающие вокруг авы: файл, сдвиг от центра авы, задержка покачивания
-FLOATS = [("santa", -108, -52, 0.0), ("bath", -80, -10, 1.1), ("parrot2", -96, 44, 2.3),
-          ("orb", 84, 0, 0.6), ("parrot", 124, -36, 1.7)]
+# подарки вокруг авы: файл, сдвиг от центра авы, размер, когда выскакивает.
+# float-* вырезаны со скрина вместе с фоном шапки, края растворяются маской; cut-* уже без фона
+FLOATS = [("float-santa", -108, -52, 32, 0.15), ("float-bath", -80, -10, 32, 0.3), ("float-parrot2", -96, 44, 32, 0.45),
+          ("cut-flower", 84, 0, 30, 0.6), ("float-parrot", 124, -36, 32, 0.75), ("cut-icicle", 28, 56, 26, 0.9)]
 PINNED = ["flower", "gladiator", "icicle"]
+
+
+def once(css: list[str], key: str, name: str, delay: float, seconds: float) -> str:
+    """анимация подарка проигрывается один раз при открытии, потом он просто стоит"""
+    css.append(f".{key}{{transform-box:fill-box;transform-origin:center;animation:{name} {seconds}s ease-out {delay}s both}}")
+    return f'class="{key}"'
 
 
 def info_panel(av: str, status: str, css: list[str]) -> str:
@@ -259,19 +266,24 @@ def info_panel(av: str, status: str, css: list[str]) -> str:
            f'<stop offset=".45" stop-color="#56636f"/><stop offset="1" stop-color="#53606e"/></linearGradient>',
            f'<rect x="{x0}" y="{TOP}" width="{INFO}" height="{hb}" fill="url(#hdr)"/>',
            f'<line x1="{x0}" y1="{TOP}" x2="{x0}" y2="{H}" stroke="{LINE}"/>',
-           f'<path d="M{W - 30} {TOP + 18}l10 10M{W - 20} {TOP + 18}l-10 10" fill="none" stroke="#fff" '
-           f'stroke-width="2" stroke-linecap="round"/>']
+           # стрелка назад и кнопка edit, как на скрине
+           f'<path d="M{x0 + 22} {TOP + 16}l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2" '
+           f'stroke-linecap="round" stroke-linejoin="round"/>',
+           f'<rect x="{W - 50}" y="{TOP + 10}" width="40" height="26" rx="5" fill="#ffffff" fill-opacity=".12"/>',
+           text(W - 30, TOP + 27.5, "Edit", 13, "#ffffff", anchor="middle")]
 
-    # подарки вокруг авы плавают; края вырезок растворяем маской, чтобы не было квадратов
+    # подарки вокруг авы выскакивают по очереди с отскоком, один раз
     ay = TOP + 98
     out.append('<radialGradient id="fadeg"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/>'
                '</radialGradient><mask id="fade" maskContentUnits="objectBoundingBox">'
                '<rect width="1" height="1" fill="url(#fadeg)"/></mask>')
-    css.append("@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}")
-    for name, dx, dy, delay in FLOATS:
-        css.append(f".f-{name}{{animation:bob 3.4s ease-in-out {delay}s infinite}}")
-        out.append(f'<g class="f-{name}"><image href="{uri(TG / f"float-{name}.png")}" x="{cx + dx - 16:.1f}" '
-                   f'y="{ay + dy - 16}" width="32" height="32" mask="url(#fade)"/></g>')
+    css.append("@keyframes pop{0%{opacity:0;transform:scale(0) rotate(-25deg)}55%{opacity:1;transform:scale(1.3) rotate(8deg)}"
+               "75%{transform:scale(.92) rotate(-3deg)}100%{opacity:1;transform:none}}")
+    for i, (name, dx, dy, size, delay) in enumerate(FLOATS):
+        mask = ' mask="url(#fade)"' if name.startswith("float") else ""
+        out.append(f'<image href="{uri(TG / f"{name}.png")}" x="{cx + dx - size / 2:.1f}" y="{ay + dy - size / 2:.1f}" '
+                   f'width="{size}" height="{size}" preserveAspectRatio="xMidYMid meet"{mask} '
+                   f'{once(css, f"fl{i}", "pop", delay, 0.8)}/>')
     out.append(f'<clipPath id="av2"><circle cx="{cx}" cy="{ay}" r="54"/></clipPath>'
                f'<image href="{av}" x="{cx - 54}" y="{ay - 54}" width="108" height="108" clip-path="url(#av2)"/>')
 
@@ -279,7 +291,8 @@ def info_panel(av: str, status: str, css: list[str]) -> str:
     nw = width(NAME, 20) / 1.12
     nx = cx - (nw + 22) / 2
     out.append(text(nx, ay + 86, NAME, 20, "#ffffff", 600))
-    out.append(f'<image href="{status}" x="{nx + nw + 4:.1f}" y="{ay + 68}" width="20" height="20"/>')
+    out.append(f'<image href="{status}" x="{nx + nw + 4:.1f}" y="{ay + 68}" width="20" height="20" '
+               f'{once(css, "st", "pop", 1.1, 0.8)}/>')
     out.append(f'<rect x="{cx - 36}" y="{ay + 96}" width="17" height="17" rx="4" fill="#e9edf0"/>'
                + text(cx - 27.5, ay + 108.5, "13", 10, "#53606e", 700, "middle"))
     out.append(text(cx - 13, ay + 109, "online", 14, "#c9d0d6", extra='class="online"'))
@@ -330,27 +343,45 @@ def info_panel(av: str, status: str, css: list[str]) -> str:
     y += 70
     tabs = [("Posts", False), ("Gifts", True), ("Archived Stories", False)]
     tws = [width(t, 13) + 22 for t, _ in tabs]
+    tws[1] += 46  # за «Gifts» три маленьких подарка
     tx = cx - (sum(tws) + 8) / 2
     out.append(f'<rect x="{tx:.1f}" y="{y}" width="{sum(tws) + 8:.1f}" height="28" rx="14" fill="{P_CARD}"/>')
     tx += 4
     for (label, active), tw in zip(tabs, tws):
         if active:
             out.append(f'<rect x="{tx:.1f}" y="{y + 3}" width="{tw:.1f}" height="22" rx="11" fill="{P_TAB}"/>')
-        out.append(text(tx + tw / 2, y + 18.5, label, 13, P_TEXT if active else P_MUTED, 600 if active else 400, "middle"))
+            lx = tx + 11
+            out.append(text(lx, y + 18.5, label, 13, P_TEXT, 600))
+            ix = lx + width(label, 13) / 1.12 + 4
+            for name, mask in (("cut-flower", ""), ("float-bath", ' mask="url(#fade)"'), ("cut-icicle", "")):
+                out.append(f'<image href="{uri(TG / f"{name}.png")}" x="{ix:.1f}" y="{y + 6}" width="16" height="16"{mask}/>')
+                ix += 15
+        else:
+            out.append(text(tx + tw / 2, y + 18.5, label, 13, P_MUTED, 400, "middle"))
         tx += tw
     y += 38
     gw = (INFO - 20 - 12) / 3
     gh = gw * 108 / 141
+    # закреплённые подарки: выпрыгивают и по ним один раз проходит блик
+    css.append("@keyframes tile{0%{opacity:0;transform:translateY(14px) scale(.85)}60%{opacity:1;transform:scale(1.05)}"
+               "100%{opacity:1;transform:none}}")
+    css.append(f"@keyframes shine{{0%{{transform:translateX(-{gw * 1.6:.0f}px)}}100%{{transform:translateX({gw * 1.6:.0f}px)}}}}")
+    out.append('<linearGradient id="shineg" x1="0" y1="0" x2="1" y2=".5"><stop offset=".3" stop-color="#fff" stop-opacity="0"/>'
+               '<stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/>'
+               '</linearGradient>')
     for i, name in enumerate(PINNED):
         gx = x0 + 10 + i * (gw + 6)
         out.append(f'<clipPath id="gift{i}"><rect x="{gx:.1f}" y="{y}" width="{gw:.1f}" height="{gh:.1f}" rx="8"/></clipPath>'
+                   f'<g {once(css, f"tl{i}", "tile", 1.3 + i * 0.2, 0.6)}><g clip-path="url(#gift{i})">'
                    f'<image href="{uri(TG / f"gift-{name}.png")}" x="{gx:.1f}" y="{y}" width="{gw:.1f}" height="{gh:.1f}" '
-                   f'preserveAspectRatio="none" clip-path="url(#gift{i})"/>')
+                   f'preserveAspectRatio="none"/>'
+                   f'<rect x="{gx:.1f}" y="{y}" width="{gw:.1f}" height="{gh:.1f}" fill="url(#shineg)" '
+                   f'{once(css, f"sh{i}", "shine", 2.0 + i * 0.25, 1.0)}/></g></g>')
     return "".join(out)
 
 
 def main() -> None:
-    (ASSETS / "chat.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "profile.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":
