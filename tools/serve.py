@@ -12,18 +12,27 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-SRC = "https://raw.githubusercontent.com/amcntsh/amcntsh/main/assets/profile.svg"
+REPO = "amcntsh/amcntsh"
+FILE = "assets/profile.svg"
 PATH = "/gh/profile.svg"
 MSK = timezone(timedelta(hours=3))
 CLOCK = re.compile(rb'(<tspan class="ago-(\d+)">)\d\d:\d\d(</tspan>)')
 
 svg = b""
+sha = ""
 
 
 def refresh() -> None:
-    global svg
+    """raw.githubusercontent по ветке main отдаёт старую версию из кэша, поэтому
+    узнаём последний коммит и качаем файл по нему; скачиваем, только если коммит новый"""
+    global svg, sha
     try:
-        svg = urllib.request.urlopen(SRC, timeout=20).read()
+        req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/commits/main",
+                                     headers={"Accept": "application/vnd.github.sha"})
+        head = urllib.request.urlopen(req, timeout=20).read().decode().strip()
+        if head != sha:
+            svg = urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPO}/{head}/{FILE}", timeout=20).read()
+            sha = head
     except OSError as e:
         print(f"fetch failed, keeping the old copy: {e}", flush=True)
 
