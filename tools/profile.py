@@ -1,11 +1,11 @@
-"""рисует assets/tg-chat.svg: окно телеги с перепиской, которая проигрывается по кругу.
+"""рисует assets/chat.svg: окно телеги с перепиской, которая проигрывается по кругу,
+справа профиль как в unigram: ава, подарки вокруг неё, био, юзернейм, закреплённые подарки.
+картинки профиля лежат в assets/tg (вырезаны со скринов телеги).
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
 запуск: python tools/profile.py (нужен pillow, ширину текста меряем шрифтом segoe ui или arial)"""
 from __future__ import annotations
 
 import base64
-import json
-import urllib.request
 from html import escape
 from pathlib import Path
 
@@ -13,6 +13,8 @@ from PIL import ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+TG = ASSETS / "tg"
+NAME = "ãm"
 
 CW, INFO = 520, 310  # чат и правая панель «информация», вместе ровно ширина ридми на гитхабе
 W, H = CW + INFO, 580
@@ -75,10 +77,9 @@ def text(x, y, s, size=SIZE, fill=TEXT, weight=400, anchor="start", extra="") ->
             f'text-anchor="{anchor}" {extra}>{escape(s)}</text>')
 
 
-def avatar_uri() -> str:
-    user = json.load(urllib.request.urlopen("https://api.github.com/users/amcntsh"))
-    png = urllib.request.urlopen(user["avatar_url"] + "&s=96").read()
-    return "data:image/png;base64," + base64.b64encode(png).decode()
+def uri(path: Path) -> str:
+    mime = {".jpg": "jpeg", ".png": "png", ".gif": "gif"}[path.suffix]
+    return f"data:image/{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
 def message_text(s: str, x: float, y: float) -> str:
@@ -133,8 +134,8 @@ def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | 
 
 
 def telegram() -> str:
-    av = avatar_uri()
-    cat = "data:image/gif;base64," + base64.b64encode((ASSETS / "cat.gif").read_bytes()).decode()
+    av, status = uri(TG / "avatar.jpg"), uri(TG / "status.png")
+    cat = uri(ASSETS / "cat.gif")
     css, out = [], []
 
     out.append(f'<rect width="{W}" height="{H}" fill="{BG}"/>')
@@ -150,11 +151,10 @@ def telegram() -> str:
     y0 = TOP
     out.append(f'<rect y="{y0}" width="{CW}" height="{HEAD}" fill="{BAR}"/>'
                f'<line x1="0" y1="{y0 + HEAD}" x2="{CW}" y2="{y0 + HEAD}" stroke="{LINE}"/>')
-    out.append(f'<circle cx="36" cy="{y0 + 28}" r="20" fill="#e8e8e8"/>'
-               f'<clipPath id="av"><circle cx="36" cy="{y0 + 28}" r="20"/></clipPath>'
-               f'<image href="{av}" x="16" y="{y0 + 8}" width="40" height="40" clip-path="url(#av)" '
-               f'style="image-rendering:pixelated"/>')
-    out.append(text(68, y0 + 25, "Aleksei Macintosh", 15, TEXT, 600))
+    out.append(f'<clipPath id="av"><circle cx="36" cy="{y0 + 28}" r="20"/></clipPath>'
+               f'<image href="{av}" x="16" y="{y0 + 8}" width="40" height="40" clip-path="url(#av)"/>')
+    out.append(text(68, y0 + 25, NAME, 15, TEXT, 600))
+    out.append(f'<image href="{status}" x="{68 + width(NAME) / 1.12 + 5:.1f}" y="{y0 + 10}" width="18" height="18"/>')
     out.append(text(68, y0 + 44, "online", 13, BLUE, extra='class="online"'))
     out.append(text(68, y0 + 44, "typing...", 13, BLUE, extra='class="typing"'))
     # лупа, трубка, три точки
@@ -233,7 +233,7 @@ def telegram() -> str:
                f'<path d="M{mx - 9} {iy + 26}a9 9 0 0 0 18 0M{mx} {iy + 35}v5" fill="none" stroke="{MUTED}" stroke-width="2" '
                f'stroke-linecap="round"/>')
 
-    out.append(info_panel(av))
+    out.append(info_panel(av, status, css))
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
             f'font-family="{FONT}"><style>{"".join(css)}</style>'
@@ -241,47 +241,116 @@ def telegram() -> str:
             f'<g clip-path="url(#win)">{"".join(out)}</g></svg>')
 
 
-def info_panel(av: str) -> str:
-    """правая колонка как в telegram desktop: аватарка, имя, о себе, юзернейм, уведомления"""
-    x0, cx = CW, CW + INFO / 2
-    icon = f'fill="none" stroke="{MUTED}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
-    out = [f'<rect x="{x0}" y="{TOP}" width="{INFO}" height="{H - TOP}" fill="{BAR}"/>',
-           f'<line x1="{x0}" y1="{TOP}" x2="{x0}" y2="{H}" stroke="{LINE}"/>',
-           text(x0 + 20, TOP + 34, "User Info", 15, TEXT, 600),
-           f'<path d="M{W - 34} {TOP + 22}l10 10M{W - 24} {TOP + 22}l-10 10" {icon}/>']
-    ay = TOP + HEAD + 62
-    out.append(f'<circle cx="{cx}" cy="{ay}" r="48" fill="#e8e8e8"/>'
-               f'<clipPath id="av2"><circle cx="{cx}" cy="{ay}" r="48"/></clipPath>'
-               f'<image href="{av}" x="{cx - 48}" y="{ay - 48}" width="96" height="96" clip-path="url(#av2)" '
-               f'style="image-rendering:pixelated"/>')
-    out.append(text(cx, ay + 80, "Aleksei Macintosh", 17, TEXT, 600, "middle"))
-    out.append(text(cx, ay + 101, "online", 13, BLUE, anchor="middle", extra='class="online"'))
-    out.append(text(cx, ay + 101, "typing...", 13, BLUE, anchor="middle", extra='class="typing"'))
+# профиль в unigram: серая шапка, тёмные карточки
+P_BG, P_CARD, P_TAB, P_TEXT, P_MUTED = "#1f2627", "#2c3335", "#3b4447", "#e9edf0", "#8a9599"
+# подарки, летающие вокруг авы: файл, сдвиг от центра авы, задержка покачивания
+FLOATS = [("santa", -108, -52, 0.0), ("bath", -80, -10, 1.1), ("parrot2", -96, 44, 2.3),
+          ("orb", 84, 0, 0.6), ("parrot", 124, -36, 1.7)]
+PINNED = ["flower", "gladiator", "icicle"]
 
-    y = ay + 128
-    out.append(f'<rect x="{x0}" y="{y}" width="{INFO}" height="8" fill="{LINE}"/>')
-    # о себе
-    y += 30
-    out.append(f'<circle cx="{x0 + 32}" cy="{y + 2}" r="9" {icon}/><path d="M{x0 + 32} {y + 1}v6M{x0 + 32} {y - 3}v.5" {icon}/>')
-    out.append(text(x0 + 64, y + 7, "python backend engineer", 15))
-    out.append(f'<text x="{x0 + 64}" y="{y + 28}" font-size="15" fill="{LINK}">alekseimacintosh.com</text>')
-    out.append(text(x0 + 64, y + 47, "Bio", 13, MUTED))
-    # юзернейм
-    y += 76
-    out.append(text(x0 + 32, y + 8, "@", 19, MUTED, 600, "middle"))
-    out.append(f'<text x="{x0 + 64}" y="{y + 7}" font-size="15" fill="{LINK}">fragmet</text>')
-    out.append(text(x0 + 64, y + 26, "Username", 13, MUTED))
-    # уведомления с включённым переключателем
-    y += 56
-    out.append(f'<path d="M{x0 + 25} {y + 6}c0-9 3-13 7-13s7 4 7 13l2 3h-18zM{x0 + 29} {y + 12}a3 3 0 0 0 6 0" {icon}/>')
-    out.append(text(x0 + 64, y + 8, "Notifications", 15))
-    out.append(f'<rect x="{W - 58}" y="{y - 4}" width="34" height="16" rx="8" fill="{BLUE}"/>'
-               f'<circle cx="{W - 32}" cy="{y + 4}" r="6" fill="#ffffff"/>')
+
+def info_panel(av: str, status: str, css: list[str]) -> str:
+    """правая колонка как мой профиль в unigram: подарки вокруг авы, музыка, баланс, био, юзернейм, подарки"""
+    x0, cx = CW, CW + INFO / 2
+    icon = f'fill="none" stroke="{P_MUTED}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    hb = 258
+    out = [f'<rect x="{x0}" y="{TOP}" width="{INFO}" height="{H - TOP}" fill="{P_BG}"/>',
+           f'<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43505e"/>'
+           f'<stop offset=".45" stop-color="#56636f"/><stop offset="1" stop-color="#53606e"/></linearGradient>',
+           f'<rect x="{x0}" y="{TOP}" width="{INFO}" height="{hb}" fill="url(#hdr)"/>',
+           f'<line x1="{x0}" y1="{TOP}" x2="{x0}" y2="{H}" stroke="{LINE}"/>',
+           f'<path d="M{W - 30} {TOP + 18}l10 10M{W - 20} {TOP + 18}l-10 10" fill="none" stroke="#fff" '
+           f'stroke-width="2" stroke-linecap="round"/>']
+
+    # подарки вокруг авы плавают; края вырезок растворяем маской, чтобы не было квадратов
+    ay = TOP + 98
+    out.append('<radialGradient id="fadeg"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/>'
+               '</radialGradient><mask id="fade" maskContentUnits="objectBoundingBox">'
+               '<rect width="1" height="1" fill="url(#fadeg)"/></mask>')
+    css.append("@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}")
+    for name, dx, dy, delay in FLOATS:
+        css.append(f".f-{name}{{animation:bob 3.4s ease-in-out {delay}s infinite}}")
+        out.append(f'<g class="f-{name}"><image href="{uri(TG / f"float-{name}.png")}" x="{cx + dx - 16:.1f}" '
+                   f'y="{ay + dy - 16}" width="32" height="32" mask="url(#fade)"/></g>')
+    out.append(f'<clipPath id="av2"><circle cx="{cx}" cy="{ay}" r="54"/></clipPath>'
+               f'<image href="{av}" x="{cx - 54}" y="{ay - 54}" width="108" height="108" clip-path="url(#av2)"/>')
+
+    # имя со статусом, под ним рейтинг и online
+    nw = width(NAME, 20) / 1.12
+    nx = cx - (nw + 22) / 2
+    out.append(text(nx, ay + 86, NAME, 20, "#ffffff", 600))
+    out.append(f'<image href="{status}" x="{nx + nw + 4:.1f}" y="{ay + 68}" width="20" height="20"/>')
+    out.append(f'<rect x="{cx - 36}" y="{ay + 96}" width="17" height="17" rx="4" fill="#e9edf0"/>'
+               + text(cx - 27.5, ay + 108.5, "13", 10, "#53606e", 700, "middle"))
+    out.append(text(cx - 13, ay + 109, "online", 14, "#c9d0d6", extra='class="online"'))
+    out.append(text(cx - 13, ay + 109, "typing...", 14, "#c9d0d6", extra='class="typing"'))
+
+    # плашки: что играет и баланс
+    py = ay + 124
+    song, artist = "paris hilton", " - Nettspend"
+    mw = 22 + width(song, 12) + width(artist, 12) + 14
+    bw = width("Balance:", 12) + width("1.30", 12) + 34
+    px = cx - (mw + bw + 8) / 2
+    pill = 'rx="13" fill="#ffffff" fill-opacity=".14"'
+    out.append(f'<rect x="{px:.1f}" y="{py}" width="{mw:.1f}" height="26" {pill}/>'
+               f'<path d="M{px + 11:.1f} {py + 17}v-9l7-2v9" fill="none" stroke="#fff" stroke-width="1.6"/>'
+               f'<circle cx="{px + 9.5:.1f}" cy="{py + 17}" r="2.2" fill="#fff"/><circle cx="{px + 16.5:.1f}" cy="{py + 15}" '
+               f'r="2.2" fill="#fff"/>'
+               f'<text x="{px + 24:.1f}" y="{py + 17.5}" font-size="12" fill="#fff" font-weight="700">{escape(song)}'
+               f'<tspan font-weight="400">{escape(artist)}</tspan></text>'
+               f'<path d="M{px + mw - 12:.1f} {py + 9}l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" '
+               f'stroke-linecap="round"/>')
+    bx = px + mw + 8
+    out.append(f'<rect x="{bx:.1f}" y="{py}" width="{bw:.1f}" height="26" {pill}/>'
+               + text(bx + 11, py + 17.5, "Balance:", 12, "#fff")
+               + f'<path d="M{bx + 15 + width("Balance:", 12):.1f} {py + 8}h9l-4.5 10z" fill="#fff"/>'
+               + text(bx + 28 + width("Balance:", 12), py + 17.5, "1.30", 12, "#fff", 700))
+
+    # карточка био: время, сайт, каналы
+    y = TOP + hb + 8
+    out.append(f'<rect x="{x0 + 10}" y="{y}" width="{INFO - 20}" height="84" rx="10" fill="{P_CARD}"/>')
+    out.append(f'<circle cx="{x0 + 34}" cy="{y + 24}" r="9" {icon}/><path d="M{x0 + 34} {y + 23}v6M{x0 + 34} {y + 19}v.5" {icon}/>')
+    out.append(f'<text x="{x0 + 60}" y="{y + 27}" font-size="14" fill="{P_TEXT}">17:11 | '
+               f'<tspan fill="{LINK}" text-decoration="underline">https://noir.rip</tspan> |</text>')
+    out.append(f'<text x="{x0 + 60}" y="{y + 47}" font-size="14" fill="{P_TEXT}"><tspan fill="{LINK}">@mgsbackstage'
+               f'</tspan> | <tspan fill="{LINK}">@LumenXApp</tspan></text>')
+    out.append(text(x0 + 60, y + 68, "Bio", 12, P_MUTED))
+
+    # карточка юзернейма с qr
+    y += 92
+    out.append(f'<rect x="{x0 + 10}" y="{y}" width="{INFO - 20}" height="58" rx="10" fill="{P_CARD}"/>')
+    out.append(text(x0 + 34, y + 30, "@", 19, P_MUTED, 600, "middle"))
+    out.append(text(x0 + 60, y + 25, "fragmet", 15, P_TEXT))
+    out.append(text(x0 + 60, y + 44, "also @spieling", 12, P_MUTED))
+    qx, qy = W - 42, y + 21
+    out.append(f'<path d="M{qx} {qy}h6v6h-6zM{qx + 10} {qy}h6v6h-6zM{qx} {qy + 10}h6v6h-6zM{qx + 10} {qy + 10}h2v2h-2z'
+               f'M{qx + 14} {qy + 14}h2v2h-2z" fill="none" stroke="{BLUE}" stroke-width="1.5"/>')
+
+    # вкладки и закреплённые подарки
+    y += 70
+    tabs = [("Posts", False), ("Gifts", True), ("Archived Stories", False)]
+    tws = [width(t, 13) + 22 for t, _ in tabs]
+    tx = cx - (sum(tws) + 8) / 2
+    out.append(f'<rect x="{tx:.1f}" y="{y}" width="{sum(tws) + 8:.1f}" height="28" rx="14" fill="{P_CARD}"/>')
+    tx += 4
+    for (label, active), tw in zip(tabs, tws):
+        if active:
+            out.append(f'<rect x="{tx:.1f}" y="{y + 3}" width="{tw:.1f}" height="22" rx="11" fill="{P_TAB}"/>')
+        out.append(text(tx + tw / 2, y + 18.5, label, 13, P_TEXT if active else P_MUTED, 600 if active else 400, "middle"))
+        tx += tw
+    y += 38
+    gw = (INFO - 20 - 12) / 3
+    gh = gw * 108 / 141
+    for i, name in enumerate(PINNED):
+        gx = x0 + 10 + i * (gw + 6)
+        out.append(f'<clipPath id="gift{i}"><rect x="{gx:.1f}" y="{y}" width="{gw:.1f}" height="{gh:.1f}" rx="8"/></clipPath>'
+                   f'<image href="{uri(TG / f"gift-{name}.png")}" x="{gx:.1f}" y="{y}" width="{gw:.1f}" height="{gh:.1f}" '
+                   f'preserveAspectRatio="none" clip-path="url(#gift{i})"/>')
     return "".join(out)
 
 
 def main() -> None:
-    (ASSETS / "tg-chat.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "chat.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":

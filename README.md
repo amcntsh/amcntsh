@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/tg-chat.svg" width="100%" alt="telegram chat with Aleksei Macintosh: python backend engineer building LumenX, async python, system design and backend architecture, text him at t.me/fragmet">
+  <img src="assets/chat.svg" width="100%" alt="telegram chat with Aleksei Macintosh: python backend engineer building LumenX, async python, system design and backend architecture, text him at t.me/fragmet">
 </p>
 
 <p align="center">
