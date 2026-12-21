@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/steam-profile.svg" width="100%" alt="steam-style profile of Aleksei Macintosh: currently in-game LumenX, recent activity LumenX, Steam Drun Mod, TeleCLI, telegram-always-online">
+  <img src="assets/telegram-chat.svg" width="100%" alt="telegram chat with Aleksei Macintosh: python dev, backend and infrastructure in python, text him at t.me/fragmet">
 </p>
 
 <p align="center">
