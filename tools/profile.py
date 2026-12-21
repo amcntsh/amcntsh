@@ -1,4 +1,4 @@
-"""рисует assets/telegram-chat.svg: окно телеги с перепиской, которая проигрывается по кругу.
+"""рисует assets/tg-chat.svg: окно телеги с перепиской, которая проигрывается по кругу.
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
 запуск: python tools/profile.py (нужен pillow, ширину текста меряем шрифтом segoe ui или arial)"""
 from __future__ import annotations
@@ -19,7 +19,8 @@ W, H = CW + INFO, 580
 TOP, HEAD, INPUT = 32, 56, 56
 FONT = "-apple-system, 'Segoe UI', Roboto, 'Open Sans', Arial, sans-serif"
 SIZE = 15
-T = 22.0  # длина круга, секунды
+T = 28.0  # длина круга, секунды
+MAXW = 380  # шире пузырь не бывает, длинный текст переносится
 
 # цвета ночной темы telegram desktop
 BG, BAR, LINE = "#0e1621", "#17212b", "#101921"
@@ -30,14 +31,18 @@ IN, OUT, OUT_TIME = "#182533", "#2b5278", "#7da8d3"
 CHAT = [
     ("out", 0.6, "hey"),
     ("in", 2.0, "yo"),
-    ("in", 2.9, "whats up"),
+    ("in", 2.9, "what's up"),
     ("out", 4.6, "what do you do?"),
-    ("in", 6.4, "python dev"),
-    ("in", 7.6, "backend and infrastructure in python"),
-    ("out", 9.6, "like what"),
-    ("in", 11.6, "servers, deploys, bots, automation"),
-    ("in", 12.8, "text me t.me/fragmet"),
-    ("sticker", 14.6, ""),
+    ("in", 6.4, "python backend engineer"),
+    ("in", 7.8, "currently building LumenX"),
+    ("out", 9.8, "like what"),
+    ("in", 12.0, "mostly async python, system design and backend architecture"),
+    ("in", 14.2, "i'm really into designing how complex systems work under the hood"),
+    ("in", 16.4, "how services communicate, how state is managed, what happens when things fail"),
+    ("in", 18.2, "i do frontend as well"),
+    ("in", 19.8, "always down to work on interesting products"),
+    ("in", 21.6, "hmu on tg t.me/fragmet"),
+    ("sticker", 23.4, ""),
 ]
 FADE = T - 1.5
 
@@ -85,11 +90,26 @@ def message_text(s: str, x: float, y: float) -> str:
             f'<tspan fill="{LINK}">t.me/{escape(link)}</tspan></text>')
 
 
+def wrap(s: str, limit: float) -> list[str]:
+    """режем по словам, чтобы строка влезала в limit"""
+    lines = [""]
+    for word in s.split():
+        line = f"{lines[-1]} {word}".strip()
+        if lines[-1] and width(line) > limit:
+            lines.append(word)
+        else:
+            lines[-1] = line
+    return lines
+
+
 def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | None, css: list[str], key: str) -> tuple[str, float]:
     out = who == "out"
     meta = width(clock, 12) + (20 if out else 0)
-    w = width(s) + meta + 30
-    h = 34
+    lines = wrap(s, MAXW - 24)
+    last = width(lines[-1]) + meta + 30
+    own = last > MAXW  # время не влезает в последнюю строку, уходит на свою, как в телеге
+    w = max(max(width(line) for line in lines) + 24, meta + 24 if own else last)
+    h = 34 + (len(lines) - 1) * 20 + (16 if own else 0)
     x = CW - 12 - w if out else 12
     fill = OUT if out else IN
     parts = [f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="15" fill="{fill}"/>']
@@ -99,15 +119,16 @@ def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | 
             parts.append(f'<path d="M{x + w - 12:.1f} {y + h - 14} L{x + w + 7:.1f} {y + h} L{x + w - 16:.1f} {y + h} Z" fill="{fill}"/>')
         else:
             parts.append(f'<path d="M{x + 12:.1f} {y + h - 14} L{x - 7:.1f} {y + h} L{x + 16:.1f} {y + h} Z" fill="{fill}"/>')
-    parts.append(message_text(s, x + 12, y + 22))
+    for i, line in enumerate(lines):
+        parts.append(message_text(line, x + 12, y + 22 + i * 20))
     tx = x + w - 10 - (20 if out else 0)
-    parts.append(text(tx, y + 25, clock, 12, OUT_TIME if out else MUTED, anchor="end"))
+    parts.append(text(tx, y + h - 9, clock, 12, OUT_TIME if out else MUTED, anchor="end"))
     if out:
         tick = f'fill="none" stroke="{OUT_TIME}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"'
-        parts.append(f'<path d="M{x + w - 25:.1f} {y + 20}l3 3l6-7" {tick}/>')
+        parts.append(f'<path d="M{x + w - 25:.1f} {y + h - 14}l3 3l6-7" {tick}/>')
         if read_at is not None:
             css.append(appear(f"{key}r", read_at))
-            parts.append(f'<path d="M{x + w - 19:.1f} {y + 23}l6-7" {tick} class="{key}r"/>')
+            parts.append(f'<path d="M{x + w - 19:.1f} {y + h - 11}l6-7" {tick} class="{key}r"/>')
     return "".join(parts), h
 
 
@@ -242,7 +263,7 @@ def info_panel(av: str) -> str:
     # о себе
     y += 30
     out.append(f'<circle cx="{x0 + 32}" cy="{y + 2}" r="9" {icon}/><path d="M{x0 + 32} {y + 1}v6M{x0 + 32} {y - 3}v.5" {icon}/>')
-    out.append(text(x0 + 64, y + 7, "python dev · backend & infra", 15))
+    out.append(text(x0 + 64, y + 7, "python backend engineer", 15))
     out.append(f'<text x="{x0 + 64}" y="{y + 28}" font-size="15" fill="{LINK}">alekseimacintosh.com</text>')
     out.append(text(x0 + 64, y + 47, "Bio", 13, MUTED))
     # юзернейм
@@ -260,7 +281,7 @@ def info_panel(av: str) -> str:
 
 
 def main() -> None:
-    (ASSETS / "telegram-chat.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "tg-chat.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":
