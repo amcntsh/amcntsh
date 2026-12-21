@@ -1,0 +1,64 @@
+"""отдаёт картинку профиля для ридми с текущим московским временем в био, как в моей телеге.
+картинку берёт из репы (assets/profile.svg на main) и перечитывает раз в 5 минут.
+github показывает её через свой прокси camo; заголовки запрещают кэш, поэтому время свежее на каждом открытии.
+
+стоит на vps 194.87.243.185: /opt/gh-profile/serve.py, юнит tools/gh-profile.service,
+в nginx (sites-enabled/default) location = /gh/profile.svg проксирует сюда."""
+import re
+import threading
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+SRC = "https://raw.githubusercontent.com/amcntsh/amcntsh/main/assets/profile.svg"
+PATH = "/gh/profile.svg"
+MSK = timezone(timedelta(hours=3))
+CLOCK = re.compile(rb'(<tspan id="clock">)\d\d:\d\d(</tspan>)')
+
+svg = b""
+
+
+def refresh() -> None:
+    global svg
+    try:
+        svg = urllib.request.urlopen(SRC, timeout=20).read()
+    except OSError as e:
+        print(f"fetch failed, keeping the old copy: {e}", flush=True)
+
+
+def keep_fresh() -> None:
+    while True:
+        time.sleep(300)
+        refresh()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self) -> None:
+        self.reply(body=True)
+
+    def do_HEAD(self) -> None:
+        self.reply(body=False)
+
+    def reply(self, body: bool) -> None:
+        if self.path.split("?")[0] != PATH or not svg:
+            self.send_error(404 if svg else 503)
+            return
+        now = datetime.now(MSK).strftime("%H:%M").encode()
+        data = CLOCK.sub(rb"\g<1>" + now + rb"\g<2>", svg, count=1)
+        self.send_response(200)
+        self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "max-age=0, no-cache, no-store, must-revalidate")
+        self.end_headers()
+        if body:
+            self.wfile.write(data)
+
+    def log_message(self, *args) -> None:
+        pass
+
+
+if __name__ == "__main__":
+    refresh()
+    threading.Thread(target=keep_fresh, daemon=True).start()
+    ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()

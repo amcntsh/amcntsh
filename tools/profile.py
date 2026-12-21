@@ -1,4 +1,4 @@
-"""рисует assets/tg-profile-3.svg: окно телеги с перепиской, которая проигрывается по кругу,
+"""рисует assets/profile.svg: окно телеги с перепиской, которая проигрывается по кругу,
 справа профиль как в unigram: ава, подарки вокруг неё, био, юзернейм, закреплённые подарки.
 картинки профиля лежат в assets/tg (вырезаны со скринов телеги).
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import base64
+from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -317,7 +318,9 @@ def info_panel(av: str, status: str) -> str:
     y = TOP + hb + 8
     out.append(f'<rect x="{x0 + 10}" y="{y}" width="{INFO - 20}" height="84" rx="10" fill="{P_CARD}"/>')
     out.append(f'<circle cx="{x0 + 34}" cy="{y + 24}" r="9" {icon}/><path d="M{x0 + 34} {y + 23}v6M{x0 + 34} {y + 19}v.5" {icon}/>')
-    out.append(f'<text x="{x0 + 60}" y="{y + 27}" font-size="14" fill="{P_TEXT}">17:11 | '
+    # время в био живое: tools/serve.py подставляет текущее московское в tspan clock на каждом открытии
+    now = datetime.now(timezone(timedelta(hours=3))).strftime("%H:%M")
+    out.append(f'<text x="{x0 + 60}" y="{y + 27}" font-size="14" fill="{P_TEXT}"><tspan id="clock">{now}</tspan> | '
                f'<tspan fill="{LINK}" text-decoration="underline">https://noir.rip</tspan> |</text>')
     out.append(f'<text x="{x0 + 60}" y="{y + 47}" font-size="14" fill="{P_TEXT}"><tspan fill="{LINK}">@mgsbackstage'
                f'</tspan> | <tspan fill="{LINK}">@LumenXApp</tspan></text>')
@@ -366,7 +369,7 @@ def info_panel(av: str, status: str) -> str:
 
 
 def main() -> None:
-    (ASSETS / "tg-profile-3.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "profile.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":
