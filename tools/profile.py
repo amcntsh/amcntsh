@@ -1,4 +1,4 @@
-"""рисует assets/tg-profile-2.svg: окно телеги с перепиской, которая проигрывается по кругу,
+"""рисует assets/tg-profile-3.svg: окно телеги с перепиской, которая проигрывается по кругу,
 справа профиль как в unigram: ава, подарки вокруг неё, био, юзернейм, закреплённые подарки.
 картинки профиля лежат в assets/tg (вырезаны со скринов телеги).
 при смене картинки меняй имя файла, иначе github долго показывает старую из кэша.
@@ -335,7 +335,7 @@ def info_panel(av: str, status: str) -> str:
 
     # вкладки и закреплённые подарки
     y += 70
-    tabs = [("Posts", False), ("Gifts", True), ("Archived Stories", False)]
+    tabs = [("Posts", False), ("Gifts", True)]
     tws = [width(t, 13) + 22 for t, _ in tabs]
     tws[1] += 46  # за «Gifts» три маленьких подарка
     tx = cx - (sum(tws) + 8) / 2
@@ -366,7 +366,7 @@ def info_panel(av: str, status: str) -> str:
 
 
 def main() -> None:
-    (ASSETS / "tg-profile-2.svg").write_text(telegram(), encoding="utf-8")
+    (ASSETS / "tg-profile-3.svg").write_text(telegram(), encoding="utf-8")
 
 
 if __name__ == "__main__":
