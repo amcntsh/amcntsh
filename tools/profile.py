@@ -104,9 +104,16 @@ def wrap(s: str, limit: float) -> list[str]:
     return lines
 
 
-def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | None, css: list[str], key: str) -> tuple[str, float]:
+def clock(ago: int) -> str:
+    """время «ago минут назад» по москве. tools/serve.py на каждом открытии подставляет сюда свежее,
+    а здесь пишем время генерации, чтобы картинка и без сервера выглядела нормально"""
+    t = datetime.now(timezone(timedelta(hours=3))) - timedelta(minutes=ago)
+    return f'<tspan class="ago-{ago}">{t:%H:%M}</tspan>'
+
+
+def bubble(who: str, s: str, y: float, ago: int, tail: bool, read_at: float | None, css: list[str], key: str) -> tuple[str, float]:
     out = who == "out"
-    meta = width(clock, 12) + (20 if out else 0)
+    meta = width("00:00", 12) + (20 if out else 0)
     lines = wrap(s, MAXW - 24)
     last = width(lines[-1]) + meta + 30
     own = last > MAXW  # время не влезает в последнюю строку, уходит на свою, как в телеге
@@ -124,7 +131,8 @@ def bubble(who: str, s: str, y: float, clock: str, tail: bool, read_at: float | 
     for i, line in enumerate(lines):
         parts.append(message_text(line, x + 12, y + 22 + i * 20))
     tx = x + w - 10 - (20 if out else 0)
-    parts.append(text(tx, y + h - 9, clock, 12, OUT_TIME if out else MUTED, anchor="end"))
+    parts.append(f'<text x="{tx:.1f}" y="{y + h - 9:.1f}" font-size="12" fill="{OUT_TIME if out else MUTED}" '
+                 f'text-anchor="end">{clock(ago)}</text>')
     if out:
         tick = f'fill="none" stroke="{OUT_TIME}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"'
         parts.append(f'<path d="M{x + w - 25:.1f} {y + h - 14}l3 3l6-7" {tick}/>')
@@ -183,7 +191,7 @@ def telegram() -> str:
     feed_top, feed_bottom = y0 + HEAD, H - INPUT
     bubbles, shifts = [], []
     y = feed_top + 14
-    minute = 41
+    ago = 1  # начало переписки минуту назад, с «like what» уже текущая минута
     for i, (who, t, s) in enumerate(CHAT):
         key = f"m{i}"
         css.append(appear(key, t))
@@ -194,15 +202,16 @@ def telegram() -> str:
             bubbles.append(f'<g class="{key}"><clipPath id="st"><rect x="12" y="{y}" width="140" height="140" rx="12"/>'
                            f'</clipPath><image href="{cat}" x="12" y="{y}" width="140" height="140" clip-path="url(#st)"/>'
                            f'<rect x="96" y="{y + 114}" width="48" height="20" rx="10" fill="#000" opacity=".45"/>'
-                           + text(120, y + 128, f"18:{minute:02d}", 12, TEXT, anchor="middle") + "</g>")
+                           + f'<text x="120" y="{y + 128}" font-size="12" fill="{TEXT}" text-anchor="middle">{clock(ago)}</text>'
+                           + "</g>")
             y += 148
         else:
             read = next((tt for ww, tt, _ in CHAT[i + 1:] if ww != "out"), None) if who == "out" else None
-            body, h = bubble(who, s, y, f"18:{minute:02d}", nxt != who, read, css, key)
+            body, h = bubble(who, s, y, ago, nxt != who, read, css, key)
             bubbles.append(f'<g class="{key}">{body}</g>')
             y += h + 4
         if t > 9:
-            minute = 42
+            ago = 0
         shifts.append((t, y + 10 - feed_bottom))
 
     first = shifts[0][1]
@@ -318,9 +327,8 @@ def info_panel(av: str, status: str) -> str:
     y = TOP + hb + 8
     out.append(f'<rect x="{x0 + 10}" y="{y}" width="{INFO - 20}" height="84" rx="10" fill="{P_CARD}"/>')
     out.append(f'<circle cx="{x0 + 34}" cy="{y + 24}" r="9" {icon}/><path d="M{x0 + 34} {y + 23}v6M{x0 + 34} {y + 19}v.5" {icon}/>')
-    # время в био живое: tools/serve.py подставляет текущее московское в tspan clock на каждом открытии
-    now = datetime.now(timezone(timedelta(hours=3))).strftime("%H:%M")
-    out.append(f'<text x="{x0 + 60}" y="{y + 27}" font-size="14" fill="{P_TEXT}"><tspan id="clock">{now}</tspan> | '
+    # время в био живое, как и в сообщениях: см. clock()
+    out.append(f'<text x="{x0 + 60}" y="{y + 27}" font-size="14" fill="{P_TEXT}">{clock(0)} | '
                f'<tspan fill="{LINK}" text-decoration="underline">https://noir.rip</tspan> |</text>')
     out.append(f'<text x="{x0 + 60}" y="{y + 47}" font-size="14" fill="{P_TEXT}"><tspan fill="{LINK}">@mgsbackstage'
                f'</tspan> | <tspan fill="{LINK}">@LumenXApp</tspan></text>')

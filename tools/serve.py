@@ -1,4 +1,5 @@
-"""отдаёт картинку профиля для ридми с текущим московским временем в био, как в моей телеге.
+"""отдаёт картинку профиля для ридми с текущим московским временем в био и в сообщениях чата.
+время стоит в <tspan class="ago-N">ЧЧ:ММ</tspan>, сюда подставляется «сейчас минус N минут».
 картинку берёт из репы (assets/profile.svg на main) и перечитывает раз в 5 минут.
 github показывает её через свой прокси camo; заголовки запрещают кэш, поэтому время свежее на каждом открытии.
 
@@ -14,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 SRC = "https://raw.githubusercontent.com/amcntsh/amcntsh/main/assets/profile.svg"
 PATH = "/gh/profile.svg"
 MSK = timezone(timedelta(hours=3))
-CLOCK = re.compile(rb'(<tspan id="clock">)\d\d:\d\d(</tspan>)')
+CLOCK = re.compile(rb'(<tspan class="ago-(\d+)">)\d\d:\d\d(</tspan>)')
 
 svg = b""
 
@@ -44,8 +45,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?")[0] != PATH or not svg:
             self.send_error(404 if svg else 503)
             return
-        now = datetime.now(MSK).strftime("%H:%M").encode()
-        data = CLOCK.sub(rb"\g<1>" + now + rb"\g<2>", svg, count=1)
+        now = datetime.now(MSK)
+
+        def stamp(m: re.Match) -> bytes:
+            t = now - timedelta(minutes=int(m[2]))
+            return m[1] + t.strftime("%H:%M").encode() + m[3]
+
+        data = CLOCK.sub(stamp, svg)
         self.send_response(200)
         self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
