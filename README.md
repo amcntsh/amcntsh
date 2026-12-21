@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/telegram-desktop.svg" width="100%" alt="telegram chat with Aleksei Macintosh: yes, he makes sites and telegram bots, text him at t.me/fragmet">
+  <img src="assets/steam-profile.svg" width="100%" alt="steam-style profile of Aleksei Macintosh: currently in-game LumenX, recent activity LumenX, Steam Drun Mod, TeleCLI, telegram-always-online">
 </p>
 
 <p align="center">
